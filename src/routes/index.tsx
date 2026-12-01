@@ -39,15 +39,8 @@ const standaloneSongs = [
 ];
 
 const collaborations = [
-  { title: "Everything Has Changed", people: "Taylor Swift", note: "Dueto lançado no álbum Red (2012)." },
-  { title: "Perfect Duet", people: "Beyoncé", note: "Versão em dueto de Perfect (2017)." },
-  { title: "I Don\u0027t Care", people: "Justin Bieber", note: "Single em parceria lançado em 2019." },
-  { title: "South of the Border", people: "Camila Cabello e Cardi B", note: "Faixa colaborativa do No.6 Collaborations Project (2019)." },
-  { title: "Beautiful People", people: "Khalid", note: "Parceria lançada em 2019." },
-  { title: "Take Me Back to London", people: "Stormzy", note: "Parceria lançada em 2019." },
-  { title: "River", people: "Eminem", note: "Faixa de Eminem com participação de Ed Sheeran (2017)." },
-  { title: "Merry Christmas", people: "Elton John", note: "Single natalino lançado em 2021." },
-  { title: "2step (remix)", people: "Lil Baby", note: "Remix colaborativo lançado em 2022." },
+  { title: "Everything Has Changed", people: "Taylor Swift", note: "Faixa do álbum Red, de Taylor Swift (2012), com Ed Sheeran como convidado." },
+  { title: "River", people: "Eminem", note: "Faixa do álbum Revival, de Eminem (2017), com participação de Ed Sheeran." },
 ];
 const favorites = ["South of the Border", "Bam Bam", "You Need Me, I Don't Need You", "Don't", "I See Fire"];
 
