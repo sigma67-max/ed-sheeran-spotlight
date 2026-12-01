@@ -21,7 +21,6 @@ const tabs = [
 ] as const;
 
 const albums = [
-  { name: "Spinning Man", year: "2005", songs: [] },
   { name: "+ (Plus)", year: "2011", songs: ["The A Team", "Lego House", "Give Me Love", "Drunk"] },
   { name: "5", year: "2014", songs: [] },
   { name: "× (Multiply)", year: "2014", songs: ["Sing", "Don't", "Thinking Out Loud", "Photograph"] },
