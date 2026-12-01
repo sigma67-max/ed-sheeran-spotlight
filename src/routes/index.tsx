@@ -102,12 +102,6 @@ const trackLinks: Record<string, { youtube?: string; spotify?: string }> = {
     youtube: "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
     spotify: "https://open.spotify.com/track/5jqwenmNZwHLLHTy8RQt7K",
   },
-  "Photograph": {
-    spotify: "https://open.spotify.com/track/1HNkqx9Ahdgi1Ixy2xkKkL",
-  },
-  "Thinking Out Loud": {
-    spotify: "https://open.spotify.com/track/34gCuhDGsG4bRPIf9bb02f",
-  },
   "Lego House": {
     youtube: "https://www.youtube.com/watch?v=c4BLVznuWnU",
   },
