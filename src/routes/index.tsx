@@ -5,7 +5,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Ed Sheeran Spotlight | O universo de Ed Sheeran" },
-      { name: "description", content: "Discografia, músicas, galeria, shows, curiosidades e história de Ed Sheeran." },
+      { name: "description", content: "Discografia, músicas, galeria, shows e história de Ed Sheeran." },
     ],
   }),
   component: Index,
@@ -17,7 +17,6 @@ const tabs = [
   ["Álbuns e músicas", "💿"],
   ["Galeria", "📸"],
   ["Shows e turnês", "🎤"],
-  ["Curiosidades", "🧡"],
   ["Sobre o Ed", "⭐"],
 ] as const;
 
@@ -33,14 +32,6 @@ const albums = [
 ];
 
 const favorites = ["South of the Border", "Bam Bam", "You Need Me, I Don't Need You", "Don't", "I See Fire"];
-
-const facts = [
-  "Ed nasceu em Halifax, na Inglaterra, em 17 de fevereiro de 1991.",
-  "Cresceu em Framlingham, no condado de Suffolk.",
-  "É conhecido por construir arranjos ao vivo usando um pedal de loop.",
-  "Aprendeu a tocar violão ainda criança e começou a compor muito cedo.",
-  "Seus álbuns de estúdio mais conhecidos seguem uma sequência de símbolos matemáticos.",
-];
 
 const timeline = [
   ["1991", "Nasce em Halifax, Inglaterra."],
@@ -122,14 +113,6 @@ function Index() {
             <p className="text-sm uppercase tracking-[0.3em] text-primary">Ao vivo é diferente</p>
             <h1 className="mt-3 font-display text-5xl sm:text-7xl">Shows e turnês</h1>
             <div className="mt-10 space-y-4">{[["2011–2013", "＋ Tour", "A fase de estreia, levando as canções a novos públicos."], ["2014–2015", "× Tour", "A turnê mundial da era Multiply."], ["2017–2019", "÷ Tour", "Uma turnê gigantesca, com Ed criando camadas ao vivo com seu pedal de loop."], ["2022–2025", "+–=÷× Tour (Mathematics Tour)", "Uma celebração dos álbuns matemáticos e de diferentes fases da carreira."]].map(([years, name, detail]) => <article key={name} className="rounded-2xl border border-border p-6"><p className="text-sm text-primary">{years}</p><h2 className="mt-2 font-display text-3xl">{name}</h2><p className="mt-2 text-muted-foreground">{detail}</p></article>)}</div>
-          </section>
-        )}
-
-        {active === "Curiosidades" && (
-          <section className="py-12">
-            <p className="text-sm uppercase tracking-[0.3em] text-primary">Pequenos detalhes, grandes histórias</p>
-            <h1 className="mt-3 font-display text-5xl sm:text-7xl">Curiosidades 🧡</h1>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">{facts.map((fact, i) => <article key={fact} className="rounded-2xl border border-border bg-card p-6"><span className="font-display text-4xl text-primary">0{i + 1}</span><p className="mt-4 text-lg">{fact}</p></article>)}</div>
           </section>
         )}
 
