@@ -21,21 +21,52 @@ const tabs = [
 ] as const;
 
 const albums = [
+  { name: "Spinning Man", year: "2005", songs: [] },
   { name: "+ (Plus)", year: "2011", songs: ["The A Team", "Lego House", "Give Me Love", "Drunk"] },
+  { name: "5", year: "2014", songs: [] },
   { name: "× (Multiply)", year: "2014", songs: ["Sing", "Don't", "Thinking Out Loud", "Photograph"] },
+  { name: "Jumpers for Goalposts: Live at Wembley Stadium", year: "2015", songs: [] },
   { name: "÷ (Divide)", year: "2017", songs: ["Castle on the Hill", "Shape of You", "Perfect", "Galway Girl"] },
   { name: "No.6 Collaborations Project", year: "2019", songs: ["Beautiful People", "I Don't Care", "South of the Border", "Take Me Back to London"] },
   { name: "= (Equals)", year: "2021", songs: ["Bad Habits", "Shivers", "Overpass Graffiti", "Visiting Hours"] },
   { name: "− (Subtract)", year: "2023", songs: ["Eyes Closed", "Boat", "Life Goes On", "Curtains"] },
+  { name: "Apple Music Live: Ed Sheeran", year: "2023", songs: [] },
   { name: "Autumn Variations", year: "2023", songs: ["American Town", "Plastic Bag", "Blue", "When Will I Be Alright"] },
+  { name: "+−=÷× (Tour Collection)", year: "2024", songs: [] },
+  { name: "+−=÷× (Tour Collection: Live)", year: "2024", songs: [] },
+  { name: "Ed Sheeran (Amazon Music Songline)", year: "2025", songs: [] },
   { name: "Play", year: "2025", songs: ["Azizam", "Old Phone", "Sapphire", "Camera"] },
 ];
-
-const standaloneSongs = [
-  { title: "I See Fire", note: "Canção criada para a trilha sonora de O Hobbit: A Desolação de Smaug (2013)." },
-  { title: "All of the Stars", note: "Lançada na trilha sonora de A Culpa é das Estrelas (2014)." },
-  { title: "Make It Rain", note: "Versão gravada por Ed para a série Sons of Anarchy (2014)." },
-  { title: "Afterglow", note: "Single lançado em 2020, fora de um álbum de estúdio naquele momento." },
+const eps = [
+  ["The Orange Room EP", "2005"], ["Ed Sheeran", "2006"], ["Want Some?", "2007"],
+  ["You Need Me", "2009"], ["Live at the Bedford", "2010"], ["Loose Change", "2010"],
+  ["Songs I Wrote With Amy", "2010"], ["iTunes Festival: London 2011", "2011"],
+  ["No.5 Collaborations Project", "2011"], ["One Take", "2011"], ["Spotify Session", "2011"],
+  ["Thank You EP", "2011"], ["iTunes Festival: London 2012", "2012"], ["The Slumdon Bridge", "2012"],
+  ["Daytrotter Studio", "2013"], ["Deezer Session", "2014"], ["Deezer Sessions", "2021"],
+  ["kiss me under the light of a thousand stars!", "2024"], ["my forgotten favourites", "2024"],
+  ["names in lights at stadium heights", "2024"], ["songs I wrote that almost didn’t make it", "2024"],
+  ["Play (The Remixes)", "2025"],
+];
+const singles = [
+  ["Let It Out", "2010"], ["Lego House", "2011"], ["Little Lady", "2011"], ["Small Bump", "2011"],
+  ["The A Team", "2011"], ["You Need Me, I Don't Need You", "2011"], ["Drunk", "2012"],
+  ["Give Me Love", "2012"], ["I See Fire", "2013"], ["Don't", "2014"], ["Friends", "2014"],
+  ["Make It Rain", "2014"], ["One", "2014"], ["Sing", "2014"], ["Thinking Out Loud", "2014"],
+  ["Bloodstream", "2015"], ["Photograph", "2015"], ["Castle on the Hill", "2017"],
+  ["Galway Girl", "2017"], ["How Would You Feel (Paean)", "2017"], ["Perfect", "2017"],
+  ["Perfect Duet", "2017"], ["Perfect Symphony", "2017"], ["Shape of You", "2017"],
+  ["Happier", "2018"], ["New Man", "2018"], ["Antisocial", "2019"], ["Beautiful People", "2019"],
+  ["Best Part of Me", "2019"], ["BLOW", "2019"], ["Cross Me", "2019"], ["I Don't Care", "2019"],
+  ["One Life", "2019"], ["Put It All on Me", "2019"], ["Remember the Name", "2019"],
+  ["South of the Border", "2019"], ["Afterglow", "2020"], ["Bad Habits", "2021"],
+  ["Merry Christmas", "2021"], ["Overpass Graffiti", "2021"], ["Shivers", "2021"],
+  ["Visiting Hours", "2021"], ["2step", "2022"], ["Celestial", "2022"],
+  ["The Joker and the Queen", "2022"], ["A Beautiful Game", "2023"], ["Boat", "2023"],
+  ["Eyes Closed", "2023"], ["F64", "2023"], ["Life Goes On", "2023"], ["Under the Tree", "2024"],
+  ["A Little More", "2025"], ["Azizam", "2025"], ["Camera", "2025"], ["Drive", "2025"],
+  ["Old Phone", "2025"], ["Sapphire", "2025"], ["Repeat It", "2026"],
+  ["Repeat It (2015 Version)", "2026"], ["Tu Mil Jaaye (From KING)", "2026"],
 ];
 
 const collaborations = [
@@ -106,16 +137,17 @@ function Index() {
             <p className="text-sm uppercase tracking-[0.3em] text-primary">Dê o play</p>
             <h1 className="mt-3 font-display text-5xl sm:text-7xl">Álbuns e músicas</h1>
             <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Categorias de músicas">
-              {["Álbuns", "Músicas sem álbum", "Colaborações"].map((item) => <button key={item} role="tab" aria-selected={musicSection === item} onClick={() => setMusicSection(item)} className={`rounded-full px-5 py-3 text-sm font-medium transition ${musicSection === item ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground hover:border-primary"}`}>{item}</button>)}
+              {["Álbuns", "Singles", "EPs", "Colaborações"].map((item) => <button key={item} role="tab" aria-selected={musicSection === item} onClick={() => setMusicSection(item)} className={`rounded-full px-5 py-3 text-sm font-medium transition ${musicSection === item ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground hover:border-primary"}`}>{item}</button>)}
             </div>
             {musicSection === "Álbuns" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="album-choice">Escolha um álbum</label>
               <select id="album-choice" value={selectedAlbum} onChange={(event) => setSelectedAlbum(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{albums.map((item) => <option key={item.name} value={item.name}>{item.name} ({item.year})</option>)}</select>
               <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol></div>
-              <p className="mt-4 text-xs text-muted-foreground">Lista com algumas faixas de cada álbum; não é a tracklist completa.</p>
+              <p className="mt-4 text-xs text-muted-foreground">Seleção de faixas para apresentar cada disco; não é a tracklist completa.</p>
             </>}
-            {musicSection === "Músicas sem álbum" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Lançamentos fora dos álbuns</h2><p className="mt-2 text-sm text-muted-foreground">Singles e músicas gravadas para trilhas sonoras que não fazem parte dos álbuns principais de estúdio.</p><ul className="mt-6">{standaloneSongs.map((song, i) => <li key={song.title} className="border-b border-border py-5"><div className="flex items-center gap-3"><span className="text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><h3 className="text-lg font-semibold">{song.title}</h3></div><p className="mt-1 pl-8 text-sm text-muted-foreground">{song.note}</p></li>)}</ul></div>}
-            {musicSection === "Colaborações" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Ed com outros artistas</h2><p className="mt-2 text-sm text-muted-foreground">Parcerias, duetos e participações especiais.</p><ul className="mt-6">{collaborations.map((song, i) => <li key={song.title} className="border-b border-border py-5"><div className="flex flex-wrap items-baseline gap-x-3"><span className="text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><h3 className="text-lg font-semibold">{song.title}</h3><span className="text-sm text-primary">com {song.people}</span></div><p className="mt-1 pl-8 text-sm text-muted-foreground">{song.note}</p></li>)}</ul></div>}
+            {musicSection === "Singles" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Singles</h2><p className="mt-2 text-sm text-muted-foreground">Singles lançados por Ed Sheeran ao longo da carreira. Remixes e versões alternativas podem aparecer como lançamentos separados no Spotify.</p><div className="mt-6 grid gap-2 sm:grid-cols-2">{singles.map(([title, year], i) => <div key={title + year} className="flex items-center gap-3 border-b border-border py-3"><span className="w-8 text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><span className="flex-1 font-medium">{title}</span><span className="text-sm text-muted-foreground">{year}</span></div>)}</div></div>}
+            {musicSection === "EPs" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">EPs</h2><p className="mt-2 text-sm text-muted-foreground">Extended plays, sessões e projetos curtos lançados ao longo da carreira.</p><div className="mt-6 grid gap-2 sm:grid-cols-2">{eps.map(([title, year], i) => <div key={title} className="flex items-center gap-3 border-b border-border py-3"><span className="w-8 text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><span className="flex-1 font-medium">{title}</span><span className="text-sm text-muted-foreground">{year}</span></div>)}</div></div>}
+            {musicSection === "Colaborações" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Ed com outros artistas</h2><p className="mt-2 text-sm text-muted-foreground">Participações em álbuns de outros artistas, sem repetir faixas dos álbuns do próprio Ed.</p><ul className="mt-6">{collaborations.map((song, i) => <li key={song.title} className="border-b border-border py-5"><div className="flex flex-wrap items-baseline gap-x-3"><span className="text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><h3 className="text-lg font-semibold">{song.title}</h3><span className="text-sm text-primary">com {song.people}</span></div><p className="mt-1 pl-8 text-sm text-muted-foreground">{song.note}</p></li>)}</ul></div>}
           </section>
         )}
 
