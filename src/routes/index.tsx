@@ -22,7 +22,6 @@ const tabs = [
 
 const albums = [
   { name: "+ (Plus)", year: "2011", songs: ["The A Team", "Lego House", "Give Me Love", "Drunk"] },
-  { name: "5", year: "2014", songs: [] },
   { name: "× (Multiply)", year: "2014", songs: ["Sing", "Don't", "Thinking Out Loud", "Photograph"] },
   { name: "Jumpers for Goalposts: Live at Wembley Stadium", year: "2015", songs: [] },
   { name: "÷ (Divide)", year: "2017", songs: ["Castle on the Hill", "Shape of You", "Perfect", "Galway Girl"] },
