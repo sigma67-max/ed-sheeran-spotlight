@@ -46,11 +46,11 @@ const eps = [
   ["No.5 Collaborations Project", "2011", ["Lately (feat. Devlin)", "You (feat. Wiley)", "Family (feat. P Money)", "Radio (feat. JME)", "Little Lady (feat. Mikill Pane)", "Drown Me Out (feat. Ghetts)", "Nightmares (feat. Random Impulse, Sway & Wretch 32)", "Goodbye to You (feat. Dot Rotten)"]],
   ["The Slumdon Bridge", "2012", ["London Bridge (with Yelawolf)", "You Don't Know (feat. Yelawolf)", "Faces", "Outro"]],
   ["Don't EP", "2014", ["Don't (feat. Rick Ross)", "Be My Husband", "Everything You Are", "Friends"]],
-  ["kiss me under the light of a thousand stars!", "2024", []],
-  ["my forgotten favourites", "2024", []],
-  ["names in lights at stadium heights", "2024", []],
-  ["songs I wrote that almost didn't make it", "2024", []],
-  ["Play (The Remixes)", "2025", ["Azizam (remixes)", "Sapphire (remixes)"]],
+  ["kiss me under the light of a thousand stars!", "2024", ["Thinking Out Loud", "Perfect", "Dive", "Kiss Me", "Tenerife Sea", "Love in Slow Motion"]],
+  ["my forgotten favourites", "2024", ["Grade 8", "One Night", "Cold Coffee", "Gold Rush", "Touch and Go", "Little Bird"]],
+  ["names in lights at stadium heights", "2024", ["You Need Me, I Don't Need You", "Castle on the Hill", "Bad Habits", "Bloodstream", "Galway Girl", "Don't"]],
+  ["songs I wrote that almost didn't make it", "2024", ["Shape of You", "2step", "You Need Me, I Don't Need You", "I'm a Mess", "Thinking Out Loud", "The Hills of Aberfeldy"]],
+  ["Play (The Remixes)", "2025", ["Symmetry (feat. Karan Aujla) (Remix)", "Don't Look Down (feat. Hanumankind, Dhee & Santhosh Narayanan) (Remix)", "Sapphire (feat. Arijit Singh) (Remix)", "Heaven (feat. Jonita) (Remix)"]],
 ];
 const singles = [
   ["The A Team", "2011"], ["You Need Me, I Don't Need You", "2011"], ["Lego House", "2011"], ["Drunk", "2012"], ["Small Bump", "2012"], ["Give Me Love", "2012"],
