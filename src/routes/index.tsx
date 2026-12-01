@@ -164,7 +164,7 @@ function Index() {
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="album-choice">Escolha um álbum</label>
               <select id="album-choice" value={selectedAlbum} onChange={(event) => setSelectedAlbum(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{albums.map((item) => <option key={item.name} value={item.name}>{item.name} ({item.year})</option>)}</select>
               <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol></div>
-              <p className="mt-4 text-xs text-muted-foreground">Seleção de faixas para apresentar cada disco; não é a tracklist completa.</p>
+              <p className="mt-4 text-xs text-muted-foreground">Confira as faixas de cada álbum do Ed Sheeran! 🎵</p>
             </>}
             {musicSection === "Singles" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="single-choice">Escolha um single</label>
