@@ -46,6 +46,7 @@ const eps = [
   ["No.5 Collaborations Project", "2011", ["Lately (feat. Devlin)", "You (feat. Wiley)", "Family (feat. P Money)", "Radio (feat. JME)", "Little Lady (feat. Mikill Pane)", "Drown Me Out (feat. Ghetts)", "Nightmares (feat. Random Impulse, Sway & Wretch 32)", "Goodbye to You (feat. Dot Rotten)"]],
   ["The Slumdon Bridge", "2012", ["London Bridge (with Yelawolf)", "You Don't Know (feat. Yelawolf)", "Faces", "Outro"]],
   ["Don't EP", "2014", ["Don't (feat. Rick Ross)", "Be My Husband", "Everything You Are", "Friends"]],
+  ["2step (The Remixes)", "2021", ["2step (feat. Lil Baby)", "2step (feat. Ultimo)", "2step (feat. Potter Payper)", "2step (feat. Antytila)", "2step (feat. Leto)", "2step (feat. Ellinoora)", "2step (feat. 1.Cuz)", "2step (feat. Budjerah)", "2step (Star.One Remix)", "2step (feat. Chefin)", "2step (feat. reezy)", "2step (feat. Quevedo)", "2step (feat. Denise Chaila)", "2step (feat. Armaan Malik)"]],
   ["kiss me under the light of a thousand stars!", "2024", ["Thinking Out Loud", "Perfect", "Dive", "Kiss Me", "Tenerife Sea", "Love in Slow Motion"]],
   ["my forgotten favourites", "2024", ["Grade 8", "One Night", "Cold Coffee", "Gold Rush", "Touch and Go", "Little Bird"]],
   ["names in lights at stadium heights", "2024", ["You Need Me, I Don't Need You", "Castle on the Hill", "Bad Habits", "Bloodstream", "Galway Girl", "Don't"]],
