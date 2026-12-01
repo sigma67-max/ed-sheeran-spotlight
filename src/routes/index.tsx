@@ -1,114 +1,152 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ed Sheeran — Vida, Música e Discografia" },
-      { name: "description", content: "Conheça a trajetória de Ed Sheeran: da infância em Suffolk aos estádios lotados, com discografia, maiores sucessos e curiosidades." },
-      { property: "og:title", content: "Ed Sheeran — Vida, Música e Discografia" },
-      { property: "og:description", content: "A trajetória, os álbuns matemáticos e os maiores sucessos de Ed Sheeran." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { title: "Ed Sheeran Spotlight | O universo de Ed Sheeran" },
+      { name: "description", content: "Discografia, músicas, galeria, shows, curiosidades e história de Ed Sheeran." },
     ],
   }),
   component: Index,
 });
 
+const tabs = [
+  ["Início", "🏠"],
+  ["Discografia", "🎵"],
+  ["Álbuns e músicas", "💿"],
+  ["Galeria", "📸"],
+  ["Shows e turnês", "🎤"],
+  ["Curiosidades", "🧡"],
+  ["Sobre o Ed", "⭐"],
+] as const;
+
 const albums = [
-  { symbol: "+", name: "Plus", year: "2011", note: "A estreia com “The A Team” e “Lego House”." },
-  { symbol: "×", name: "Multiply", year: "2014", note: "“Thinking Out Loud” e “Photograph” o tornam global." },
-  { symbol: "÷", name: "Divide", year: "2017", note: "“Shape of You” vira uma das músicas mais ouvidas da história." },
-  { symbol: "=", name: "Equals", year: "2021", note: "“Bad Habits” e “Shivers” em clima de pista." },
-  { symbol: "−", name: "Subtract", year: "2023", note: "O disco mais íntimo, escrito após um ano de perdas." },
-  { symbol: "Play", name: "Play", year: "2025", note: "Um novo capítulo, com influências do mundo todo." },
+  { name: "+ (Plus)", year: "2011", songs: ["The A Team", "Lego House", "Give Me Love", "Drunk"] },
+  { name: "× (Multiply)", year: "2014", songs: ["Sing", "Don't", "Thinking Out Loud", "Photograph"] },
+  { name: "÷ (Divide)", year: "2017", songs: ["Castle on the Hill", "Shape of You", "Perfect", "Galway Girl"] },
+  { name: "No.6 Collaborations Project", year: "2019", songs: ["Beautiful People", "I Don't Care", "South of the Border", "Take Me Back to London"] },
+  { name: "= (Equals)", year: "2021", songs: ["Bad Habits", "Shivers", "Overpass Graffiti", "Visiting Hours"] },
+  { name: "− (Subtract)", year: "2023", songs: ["Eyes Closed", "Boat", "Life Goes On", "Curtains"] },
+  { name: "Autumn Variations", year: "2023", songs: ["American Town", "Plastic Bag", "Blue", "When Will I Be Alright"] },
+  { name: "Play", year: "2025", songs: ["Azizam", "Old Phone", "Sapphire", "Camera"] },
+];
+
+const favorites = ["South of the Border", "Bam Bam", "You Need Me, I Don't Need You", "Don't", "I See Fire"];
+
+const facts = [
+  "Ed nasceu em Halifax, na Inglaterra, em 17 de fevereiro de 1991.",
+  "Cresceu em Framlingham, no condado de Suffolk.",
+  "É conhecido por construir arranjos ao vivo usando um pedal de loop.",
+  "Aprendeu a tocar violão ainda criança e começou a compor muito cedo.",
+  "Seus álbuns de estúdio mais conhecidos seguem uma sequência de símbolos matemáticos.",
 ];
 
 const timeline = [
-  { year: "1991", text: "Nasce em 17 de fevereiro, em Halifax, Inglaterra, e cresce em Framlingham, Suffolk." },
-  { year: "2008", text: "Muda-se para Londres e toca em centenas de pequenos shows por ano." },
-  { year: "2011", text: "Lança o EP No.5 Collaborations Project e assina com a Asylum Records." },
-  { year: "2015", text: "Vence o Grammy de Canção do Ano com “Thinking Out Loud”." },
-  { year: "2019", text: "A ÷ Tour termina como a turnê de maior bilheteria da história até então." },
-  { year: "2023", text: "Lança dois álbuns no mesmo ano: Subtract e Autumn Variations." },
+  ["1991", "Nasce em Halifax, Inglaterra."],
+  ["Infância", "Cresce em Framlingham, Suffolk, e começa a tocar música."],
+  ["2008", "Vai para Londres para perseguir a carreira musical."],
+  ["2011", "Lança + (Plus), seu álbum de estreia."],
+  ["2014", "Lança × (Multiply), com sucessos como Thinking Out Loud."],
+  ["2017", "÷ (Divide) chega ao mundo com Shape of You e Perfect."],
+  ["2023", "Lança Subtract e Autumn Variations."],
+  ["2025", "Abre uma nova fase musical com Play."],
 ];
 
-const hits = ["Shape of You", "Perfect", "Thinking Out Loud", "Photograph", "Bad Habits", "Castle on the Hill", "Shivers", "The A Team"];
-
 function Index() {
+  const [active, setActive] = useState("Início");
+  const [selectedAlbum, setSelectedAlbum] = useState(albums[0].name);
+
+  const album = albums.find((item) => item.name === selectedAlbum) ?? albums[0];
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background pb-28 text-foreground">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <span className="font-display text-2xl">Ed Sheeran</span>
-        <nav className="hidden gap-6 text-sm text-muted-foreground sm:flex">
-          <a href="#historia" className="hover:text-primary">História</a>
-          <a href="#discografia" className="hover:text-primary">Discografia</a>
-          <a href="#sucessos" className="hover:text-primary">Sucessos</a>
-        </nav>
+        <button onClick={() => setActive("Início")} className="font-display text-2xl font-semibold">
+          Ed Sheeran <span className="text-primary">Spotlight</span>
+        </button>
+        <span className="hidden text-xs uppercase tracking-[0.25em] text-muted-foreground sm:block">Fan site · feito com carinho</span>
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24 pt-12">
-        <p className="mb-6 text-sm uppercase tracking-[0.3em] text-primary">Cantor · Compositor · Ruivo de Suffolk</p>
-        <h1 className="font-display text-6xl leading-[0.95] sm:text-8xl">
-          Um violão,<br />um pedal de loop<br /><span className="text-primary italic">e o mundo inteiro.</span>
-        </h1>
-        <p className="mt-8 max-w-xl text-lg text-muted-foreground">
-          Ed Sheeran transformou shows em pubs de Londres em estádios lotados — sozinho no palco, construindo cada música camada por camada.
-        </p>
-        <div className="mt-12 grid max-w-2xl grid-cols-3 gap-6 border-t border-border pt-8">
-          {[["4", "Grammys"], ["150M+", "discos vendidos"], ["1", "pedal de loop"]].map(([n, l]) => (
-            <div key={l}>
-              <div className="font-display text-4xl text-primary">{n}</div>
-              <div className="text-sm text-muted-foreground">{l}</div>
+      <div className="mx-auto max-w-6xl px-6">
+        {active === "Início" && (
+          <section className="grid min-h-[65vh] items-center gap-10 py-12 md:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <p className="mb-5 text-sm uppercase tracking-[0.3em] text-primary">Cantor · compositor · contador de histórias</p>
+              <h1 className="font-display text-6xl leading-[0.95] sm:text-8xl">A música<br />tem um <span className="text-primary italic">lugar.</span></h1>
+              <p className="mt-8 max-w-xl text-lg text-muted-foreground">Entre melodias acústicas, letras sinceras e shows gigantes, explore o universo de Ed Sheeran.</p>
+              <button onClick={() => setActive("Discografia")} className="mt-8 rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground transition hover:opacity-90">Explorar discografia ↗</button>
+              <div className="mt-12 border-t border-border pt-6">
+                <p className="text-xs uppercase tracking-widest text-muted-foreground">Algumas favoritas</p>
+                <div className="mt-3 flex flex-wrap gap-2">{favorites.map((song) => <span key={song} className="rounded-full border border-border px-3 py-2 text-sm">{song}</span>)}</div>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-primary/15" />
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Ed_Sheeran-6956_%28cropped%29.jpg" alt="Ed Sheeran" className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl" />
+              <p className="mt-3 text-center text-xs text-muted-foreground">Ed Sheeran · Spotlight</p>
+            </div>
+          </section>
+        )}
 
-      <section id="historia" className="bg-secondary py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-display text-5xl">A história</h2>
-          <ol className="mt-12 space-y-8">
-            {timeline.map((t) => (
-              <li key={t.year} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-6 border-b border-border pb-8">
-                <span className="font-display text-2xl text-primary">{t.year}</span>
-                <p className="text-lg">{t.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        {active === "Discografia" && (
+          <section className="py-12">
+            <p className="text-sm uppercase tracking-[0.3em] text-primary">A jornada em álbuns</p>
+            <h1 className="mt-3 font-display text-5xl sm:text-7xl">Discografia</h1>
+            <p className="mt-4 max-w-2xl text-muted-foreground">Dos primeiros acordes aos grandes palcos: conheça os principais projetos de Ed.</p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{albums.map((item, i) => <button key={item.name} onClick={() => { setSelectedAlbum(item.name); setActive("Álbuns e músicas"); }} className="rounded-2xl border border-border bg-card p-6 text-left transition hover:-translate-y-1 hover:border-primary"><span className="font-display text-5xl text-primary">{String(i + 1).padStart(2, "0")}</span><h2 className="mt-5 text-xl font-semibold">{item.name}</h2><p className="mt-1 text-sm text-muted-foreground">{item.year} · Ver músicas ↗</p></button>)}</div>
+          </section>
+        )}
 
-      <section id="discografia" className="mx-auto max-w-6xl px-6 py-24">
-        <h2 className="font-display text-5xl">A discografia matemática</h2>
-        <p className="mt-4 max-w-xl text-muted-foreground">Cada álbum principal leva o nome de um símbolo — uma das marcas registradas de Ed.</p>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {albums.map((a) => (
-            <article key={a.name} className="group rounded-2xl border border-border bg-card p-8 transition-colors hover:border-primary">
-              <div className="font-display text-7xl text-primary">{a.symbol}</div>
-              <h3 className="mt-6 text-xl font-semibold">{a.name} <span className="text-muted-foreground">· {a.year}</span></h3>
-              <p className="mt-2 text-muted-foreground">{a.note}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+        {active === "Álbuns e músicas" && (
+          <section className="py-12">
+            <p className="text-sm uppercase tracking-[0.3em] text-primary">Dê o play</p>
+            <h1 className="mt-3 font-display text-5xl sm:text-7xl">Álbuns e músicas</h1>
+            <label className="mt-8 block text-sm text-muted-foreground" htmlFor="album-choice">Escolha um álbum</label>
+            <select id="album-choice" value={selectedAlbum} onChange={(event) => setSelectedAlbum(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{albums.map((item) => <option key={item.name} value={item.name}>{item.name} ({item.year})</option>)}</select>
+            <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol></div>
+            <p className="mt-4 text-xs text-muted-foreground">Lista com algumas faixas de cada álbum; não é a tracklist completa.</p>
+          </section>
+        )}
 
-      <section id="sucessos" className="bg-primary py-24 text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-display text-5xl">Maiores sucessos</h2>
-          <ul className="mt-12 grid gap-x-12 sm:grid-cols-2">
-            {hits.map((h, i) => (
-              <li key={h} className="flex items-baseline gap-4 border-b border-primary-foreground/20 py-4">
-                <span className="text-sm opacity-60">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-display text-2xl">{h}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        {active === "Galeria" && (
+          <section className="py-12">
+            <p className="text-sm uppercase tracking-[0.3em] text-primary">Momentos em imagens</p>
+            <h1 className="mt-3 font-display text-5xl sm:text-7xl">Galeria</h1>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2"><figure className="overflow-hidden rounded-3xl bg-card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Ed_Sheeran-6956_%28cropped%29.jpg" alt="Retrato de Ed Sheeran" className="aspect-[4/5] w-full object-cover" /><figcaption className="p-4 text-sm text-muted-foreground">Retrato de Ed Sheeran</figcaption></figure><figure className="overflow-hidden rounded-3xl bg-card"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Ed_Sheeran_Concert%2C_Bangalore%2C_February_2025.jpg" alt="Ed Sheeran em apresentação ao vivo" className="aspect-[4/5] w-full object-cover" /><figcaption className="p-4 text-sm text-muted-foreground">Ed no palco</figcaption></figure></div>
+          </section>
+        )}
 
-      <footer className="mx-auto max-w-6xl px-6 py-10 text-sm text-muted-foreground">
-        Site de fã, sem vínculo oficial com Ed Sheeran.
-      </footer>
-    </div>
+        {active === "Shows e turnês" && (
+          <section className="py-12">
+            <p className="text-sm uppercase tracking-[0.3em] text-primary">Ao vivo é diferente</p>
+            <h1 className="mt-3 font-display text-5xl sm:text-7xl">Shows e turnês</h1>
+            <div className="mt-10 space-y-4">{[["2011–2013", "＋ Tour", "A fase de estreia, levando as canções a novos públicos."], ["2014–2015", "× Tour", "A turnê mundial da era Multiply."], ["2017–2019", "÷ Tour", "Uma turnê gigantesca, com Ed criando camadas ao vivo com seu pedal de loop."], ["2022–2025", "+–=÷× Tour (Mathematics Tour)", "Uma celebração dos álbuns matemáticos e de diferentes fases da carreira."]].map(([years, name, detail]) => <article key={name} className="rounded-2xl border border-border p-6"><p className="text-sm text-primary">{years}</p><h2 className="mt-2 font-display text-3xl">{name}</h2><p className="mt-2 text-muted-foreground">{detail}</p></article>)}</div>
+          </section>
+        )}
+
+        {active === "Curiosidades" && (
+          <section className="py-12">
+            <p className="text-sm uppercase tracking-[0.3em] text-primary">Pequenos detalhes, grandes histórias</p>
+            <h1 className="mt-3 font-display text-5xl sm:text-7xl">Curiosidades 🧡</h1>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">{facts.map((fact, i) => <article key={fact} className="rounded-2xl border border-border bg-card p-6"><span className="font-display text-4xl text-primary">0{i + 1}</span><p className="mt-4 text-lg">{fact}</p></article>)}</div>
+          </section>
+        )}
+
+        {active === "Sobre o Ed" && (
+          <section className="py-12">
+            <p className="text-sm uppercase tracking-[0.3em] text-primary">Por trás das canções</p>
+            <h1 className="mt-3 font-display text-5xl sm:text-7xl">Sobre o Ed</h1>
+            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground"><p>Edward Christopher Sheeran é um cantor e compositor britânico, conhecido por misturar pop, folk, hip-hop e música acústica em canções marcadas por histórias pessoais.</p><p>Com voz, violão e um pedal de loop, Ed construiu um formato de show muito próprio: grava camadas de instrumentos e voz ao vivo para criar arranjos completos no palco.</p><p>Seu trabalho passeia por temas como amor, amizade, saudade, família e crescimento. É essa mistura de simplicidade e emoção que aproxima tantas pessoas de suas músicas.</p></div>
+            <h2 className="mt-14 font-display text-3xl">Uma linha do tempo</h2>
+            <ol className="mt-6 space-y-5">{timeline.map(([year, detail]) => <li key={year} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-border pb-5"><span className="font-display text-xl text-primary">{year}</span><span>{detail}</span></li>)}</ol>
+          </section>
+        )}
+      </div>
+
+      <nav aria-label="Navegação principal" className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 px-2 py-3 shadow-lg backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-start gap-1 overflow-x-auto sm:justify-center">{tabs.map(([label, emoji]) => <button key={label} onClick={() => { setActive(label); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-current={active === label ? "page" : undefined} className={`flex shrink-0 flex-col items-center gap-1 rounded-xl px-3 py-2 text-xs transition sm:min-w-24 sm:flex-row sm:justify-center sm:text-sm ${active === label ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"}`}><span className="text-lg">{emoji}</span><span>{label}</span></button>)}</div>
+      </nav>
+    </main>
   );
 }
