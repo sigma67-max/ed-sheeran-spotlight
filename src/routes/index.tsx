@@ -114,6 +114,90 @@ const trackLinks: Record<string, { youtube?: string; spotify?: string }> = {
   "Give Me Love": {
     youtube: "https://www.youtube.com/watch?v=FOjdXSrtUxA",
   },
+  "You Need Me, I Don't Need You": {
+    youtube: "https://www.youtube.com/watch?v=ZXvzzTICvJs",
+  },
+  "Small Bump": {
+    youtube: "https://www.youtube.com/watch?v=A_af256mnTE",
+  },
+  "Sing": {
+    youtube: "https://www.youtube.com/watch?v=tlYcUqEPN58",
+  },
+  "Don't": {
+    youtube: "https://www.youtube.com/watch?v=iD2rhdFRehU",
+  },
+  "One": {
+    youtube: "https://www.youtube.com/watch?v=Ix9NXVIbm2A",
+  },
+  "I See Fire": {
+    youtube: "https://www.youtube.com/watch?v=mllXxyHTzfg",
+  },
+  "Bloodstream": {
+    youtube: "https://www.youtube.com/watch?v=Orq_75kFi8I",
+  },
+  "Castle on the Hill": {
+    youtube: "https://www.youtube.com/watch?v=K0ibBPhiaG0",
+  },
+  "Galway Girl": {
+    youtube: "https://www.youtube.com/watch?v=87gWaABqGYs",
+  },
+  "Happier": {
+    youtube: "https://www.youtube.com/watch?v=iWZmdoY1aTE",
+  },
+  "How Would You Feel (Paean)": {
+    youtube: "https://www.youtube.com/watch?v=wY473jAptyw",
+  },
+  "Boat": {
+    youtube: "https://www.youtube.com/watch?v=mKEphyIbtXo",
+  },
+  "Salt Water": {
+    youtube: "https://www.youtube.com/watch?v=kBHmd_oPStQ",
+  },
+  "Eyes Closed": {
+    youtube: "https://www.youtube.com/watch?v=u6wOyMUs74I",
+  },
+  "Life Goes On": {
+    youtube: "https://www.youtube.com/watch?v=JiqDOoghs50",
+  },
+  "End of Youth": {
+    youtube: "https://www.youtube.com/watch?v=Kn1ooIeua28",
+  },
+  "Colourblind": {
+    youtube: "https://www.youtube.com/watch?v=PwkTnaQv7Jo",
+  },
+  "Curtains": {
+    youtube: "https://www.youtube.com/watch?v=YxSj3TP90SA",
+  },
+  "Borderline": {
+    youtube: "https://www.youtube.com/watch?v=dqrJDcLqckw",
+  },
+  "Spark": {
+    youtube: "https://www.youtube.com/watch?v=4IHh8d5RhOM",
+  },
+  "Vega": {
+    youtube: "https://www.youtube.com/watch?v=xgBd84lK1gE",
+  },
+  "Sycamore": {
+    youtube: "https://www.youtube.com/watch?v=geFq3n7-6dk",
+  },
+  "No Strings": {
+    youtube: "https://www.youtube.com/watch?v=juwh4K2Dvrk",
+  },
+  "The Hills of Aberfeldy": {
+    youtube: "https://www.youtube.com/watch?v=29lq-cvvlSo",
+  },
+  "I Don't Care (with Justin Bieber)": {
+    youtube: "https://www.youtube.com/watch?v=y83x7MgzWOA",
+  },
+  "Beautiful People (feat. Khalid)": {
+    youtube: "https://www.youtube.com/watch?v=S5n9emOr7SQ",
+  },
+  "Cross Me (feat. Chance the Rapper & PnB Rock)": {
+    youtube: "https://www.youtube.com/watch?v=NP4kwI_phnA",
+  },
+  "BLOW (with Chris Stapleton & Bruno Mars)": {
+    youtube: "https://www.youtube.com/watch?v=s93NCuXt7x4",
+  },
 };
 
 const timeline = [
