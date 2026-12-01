@@ -135,7 +135,7 @@ function Index() {
             <div className="relative mx-auto w-full max-w-sm">
               <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-primary/15" />
               <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Ed_Sheeran-6956_%28cropped%29.jpg" alt="Ed Sheeran" className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl" />
-              <p className="mt-3 text-center text-xs text-muted-foreground">Ed Sheeran · Spotlight</p>
+              <p className="mt-3 text-center text-xs text-muted-foreground">Ed Sheeran</p>
             </div>
           </section>
         )}
