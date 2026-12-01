@@ -89,6 +89,32 @@ const collaborations = [
   { title: "Remember the Name", people: "50 Cent & Eminem", note: "No.6 Collaborations Project (2019), álbum do Ed; também listado aqui por ser colaboração." },
 ];
 
+const trackLinks: Record<string, { youtube?: string; spotify?: string }> = {
+  "The A Team": {
+    youtube: "https://www.youtube.com/watch?v=UAWcs5H-qgQ",
+  },
+  "Shape of You": {
+    youtube: "https://www.youtube.com/watch?v=JGwWNGJdvx8",
+    spotify: "https://open.spotify.com/track/0g60mr7Cw9ncf7fyyfmbLp",
+  },
+  "Perfect": {
+    youtube: "https://www.youtube.com/watch?v=2Vv-BfVoq4g",
+    spotify: "https://open.spotify.com/track/5jqwenmNZwHLLHTy8RQt7K",
+  },
+  "Photograph": {
+    spotify: "https://open.spotify.com/track/1HNkqx9Ahdgi1Ixy2xkKkL",
+  },
+  "Thinking Out Loud": {
+    spotify: "https://open.spotify.com/track/34gCuhDGsG4bRPIf9bb02f",
+  },
+  "Lego House": {
+    youtube: "https://www.youtube.com/watch?v=c4BLVznuWnU",
+  },
+  "Give Me Love": {
+    youtube: "https://www.youtube.com/watch?v=FOjdXSrtUxA",
+  },
+};
+
 const timeline = [
   ["1991", "Nasce em Halifax, Inglaterra."],
   ["Infância", "Cresce em Framlingham, Suffolk, e começa a tocar música."],
@@ -113,6 +139,7 @@ function Index() {
   const single = singles.find(([title]) => title === selectedSingle) ?? singles[0];
   const ep = eps.find(([title]) => title === selectedEp) ?? eps[0];
   const collaboration = collaborations.find((item) => item.title === selectedCollaboration) ?? collaborations[0];
+  const selectedTrackLinks = selectedTrack ? trackLinks[selectedTrack.title] : undefined;
 
   return (
     <main className="min-h-screen bg-background pb-28 text-foreground">
@@ -163,6 +190,12 @@ function Index() {
                   <div className="rounded-2xl bg-background p-4"><p className="text-xs uppercase tracking-widest text-muted-foreground">Ano</p><p className="mt-2 font-medium">{selectedTrack.year}</p></div>
                 </div>
                 <p className="mt-6 leading-relaxed text-muted-foreground">Esta música faz parte do catálogo musical de Ed Sheeran. Aqui você pode consultar a qual lançamento ela pertence e conhecer um pouco mais sobre sua trajetória.</p>
+                {(selectedTrackLinks?.youtube || selectedTrackLinks?.spotify) && (
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {selectedTrackLinks.youtube && <a href={selectedTrackLinks.youtube} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition hover:opacity-90">▶ Ouvir no YouTube</a>}
+                    {selectedTrackLinks.spotify && <a href={selectedTrackLinks.spotify} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-border bg-background px-6 py-3 font-medium transition hover:border-primary">♫ Ouvir no Spotify</a>}
+                  </div>
+                )}
               </article>
             ) : <>
             <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Categorias de músicas">
@@ -197,7 +230,7 @@ function Index() {
           <section className="py-12">
             <p className="text-sm uppercase tracking-[0.3em] text-primary">Momentos em imagens</p>
             <h1 className="mt-3 font-display text-5xl sm:text-7xl">Galeria</h1>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2"><figure className="overflow-hidden rounded-3xl bg-card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Ed_Sheeran-6956_%28cropped%29.jpg" alt="Retrato de Ed Sheeran" className="aspect-[4/5] w-full object-cover" /><figcaption className="p-4 text-sm text-muted-foreground">Retrato de Ed Sheeran</figcaption></figure><figure className="overflow-hidden rounded-3xl bg-card"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Ed_Sheeran_Concert%2C_Bangalore%2C_February_2025.jpg" alt="Ed Sheeran em apresentação ao vivo" className="aspect-[4/5] w-full object-cover" /><figcaption className="p-4 text-sm text-muted-foreground">Ed no palco</figcaption></figure></div>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2"><figure className="overflow-hidden rounded-3xl bg-card"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Ed_Sheeran-6956_%28cropped%29.jpg" alt="Retrato de Ed Sheeran" className="aspect-[4/5] w-full object-cover" /><figcaption className="p-4 text-sm text-muted-foreground">Retrato de Ed Sheeran</figcaption></figure><figure className="overflow-hidden rounded-3xl bg-card"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Ed_Sheeran_performing_live.jpg" alt="Ed Sheeran em apresentação ao vivo" className="aspect-[4/5] w-full object-cover" /><figcaption className="p-4 text-sm text-muted-foreground">Ed no palco</figcaption></figure></div>
           </section>
         )}
 
