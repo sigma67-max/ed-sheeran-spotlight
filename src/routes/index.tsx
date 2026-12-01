@@ -37,7 +37,7 @@ const albums = [
 ];
 const eps = [
   ["The Orange Room (EP)", "2005", ["Moody Ballad of Ed", "Misery", "Typical Average", "Addicted", "I Love You"]],
-  ["Ed Sheeran", "2006", ["Songs from this early release are listed in the Letras catalogue; tracklist not fully confirmed."]],
+  ["Ed Sheeran", "2006", ["Open Your Ears", "Beyond the Pale", "In Memory", "Insomniac’s Lullaby", "Quiet Ballad of Ed", "No Luck", "Stevensong", "Billy Ruskin", "Spark", "Pause", "The Sea", "Way Home"]],
   ["Want Some? (EP listing)", "2007", ["You Break Me", "I'm Glad I'm Not You", "You Need To Cut Your Hair", "Sara", "Move On", "Yellow Pages", "Smile", "Postcards", "Two Blokes and a Double Bass", "The West Coast of Clare", "I Can't Spell"]],
   ["You Need Me EP", "2009", ["You Need Me, I Don't Need You", "So", "Be Like You", "The City", "Sunburn"]],
   ["Live at the Bedford", "2010", ["The A Team", "Homeless", "The City", "Fall", "Wake Me Up", "You Need Me, I Don't Need You"]],
@@ -88,8 +88,6 @@ const collaborations = [
   { title: "Remember the Name", people: "50 Cent & Eminem", note: "No.6 Collaborations Project (2019), álbum do Ed; também listado aqui por ser colaboração." },
 ];
 
-const favorites = ["South of the Border", "Bam Bam", "You Need Me, I Don't Need You", "Don't", "I See Fire"];
-
 const timeline = [
   ["1991", "Nasce em Halifax, Inglaterra."],
   ["Infância", "Cresce em Framlingham, Suffolk, e começa a tocar música."],
@@ -131,10 +129,6 @@ function Index() {
               <h1 className="font-display text-6xl leading-[0.95] sm:text-8xl">A música<br />tem um <span className="text-primary italic">lugar.</span></h1>
               <p className="mt-8 max-w-xl text-lg text-muted-foreground">Entre melodias acústicas, letras sinceras e shows gigantes, explore o universo de Ed Sheeran.</p>
               <button onClick={() => setActive("Discografia")} className="mt-8 rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground transition hover:opacity-90">Explorar discografia ↗</button>
-              <div className="mt-12 border-t border-border pt-6">
-                <p className="text-xs uppercase tracking-widest text-muted-foreground">Algumas favoritas</p>
-                <div className="mt-3 flex flex-wrap gap-2">{favorites.map((song) => <span key={song} className="rounded-full border border-border px-3 py-2 text-sm">{song}</span>)}</div>
-              </div>
             </div>
             <div className="relative mx-auto w-full max-w-sm">
               <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-primary/15" />
