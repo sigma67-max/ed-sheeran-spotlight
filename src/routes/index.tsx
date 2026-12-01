@@ -88,8 +88,14 @@ function Index() {
   const [active, setActive] = useState("Início");
   const [selectedAlbum, setSelectedAlbum] = useState(albums[0].name);
   const [musicSection, setMusicSection] = useState("Álbuns");
+  const [selectedSingle, setSelectedSingle] = useState(singles[0][0]);
+  const [selectedEp, setSelectedEp] = useState(eps[0][0]);
+  const [selectedCollaboration, setSelectedCollaboration] = useState(collaborations[0].title);
 
   const album = albums.find((item) => item.name === selectedAlbum) ?? albums[0];
+  const single = singles.find(([title]) => title === selectedSingle) ?? singles[0];
+  const ep = eps.find(([title]) => title === selectedEp) ?? eps[0];
+  const collaboration = collaborations.find((item) => item.title === selectedCollaboration) ?? collaborations[0];
 
   return (
     <main className="min-h-screen bg-background pb-28 text-foreground">
@@ -143,9 +149,21 @@ function Index() {
               <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol></div>
               <p className="mt-4 text-xs text-muted-foreground">Seleção de faixas para apresentar cada disco; não é a tracklist completa.</p>
             </>}
-            {musicSection === "Singles" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Singles</h2><p className="mt-2 text-sm text-muted-foreground">Singles lançados por Ed Sheeran ao longo da carreira. Remixes e versões alternativas podem aparecer como lançamentos separados no Spotify.</p><div className="mt-6 grid gap-2 sm:grid-cols-2">{singles.map(([title, year], i) => <div key={title + year} className="flex items-center gap-3 border-b border-border py-3"><span className="w-8 text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><span className="flex-1 font-medium">{title}</span><span className="text-sm text-muted-foreground">{year}</span></div>)}</div></div>}
-            {musicSection === "EPs" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">EPs</h2><p className="mt-2 text-sm text-muted-foreground">Extended plays, sessões e projetos curtos lançados ao longo da carreira.</p><div className="mt-6 grid gap-2 sm:grid-cols-2">{eps.map(([title, year], i) => <div key={title} className="flex items-center gap-3 border-b border-border py-3"><span className="w-8 text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><span className="flex-1 font-medium">{title}</span><span className="text-sm text-muted-foreground">{year}</span></div>)}</div></div>}
-            {musicSection === "Colaborações" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Ed com outros artistas</h2><p className="mt-2 text-sm text-muted-foreground">Participações em álbuns de outros artistas, sem repetir faixas dos álbuns do próprio Ed.</p><ul className="mt-6">{collaborations.map((song, i) => <li key={song.title} className="border-b border-border py-5"><div className="flex flex-wrap items-baseline gap-x-3"><span className="text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><h3 className="text-lg font-semibold">{song.title}</h3><span className="text-sm text-primary">com {song.people}</span></div><p className="mt-1 pl-8 text-sm text-muted-foreground">{song.note}</p></li>)}</ul></div>}
+            {musicSection === "Singles" && <>
+              <label className="mt-8 block text-sm text-muted-foreground" htmlFor="single-choice">Escolha um single</label>
+              <select id="single-choice" value={selectedSingle} onChange={(event) => setSelectedSingle(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{singles.map(([title, year], i) => <option key={title + year + i} value={title}>{title} ({year})</option>)}</select>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{single[1]}</p><h2 className="mt-2 font-display text-4xl">{single[0]}</h2><p className="mt-4 text-muted-foreground">Single lançado por Ed Sheeran em {single[1]}.</p></div>
+            </>}
+            {musicSection === "EPs" && <>
+              <label className="mt-8 block text-sm text-muted-foreground" htmlFor="ep-choice">Escolha um EP</label>
+              <select id="ep-choice" value={selectedEp} onChange={(event) => setSelectedEp(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{eps.map(([title, year]) => <option key={title} value={title}>{title} ({year})</option>)}</select>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{ep[1]}</p><h2 className="mt-2 font-display text-4xl">{ep[0]}</h2><p className="mt-4 text-muted-foreground">EP / lançamento especial de Ed Sheeran, publicado em {ep[1]}.</p></div>
+            </>}
+            {musicSection === "Colaborações" && <>
+              <label className="mt-8 block text-sm text-muted-foreground" htmlFor="collaboration-choice">Escolha uma colaboração</label>
+              <select id="collaboration-choice" value={selectedCollaboration} onChange={(event) => setSelectedCollaboration(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{collaborations.map((item) => <option key={item.title} value={item.title}>{item.title} — {item.people}</option>)}</select>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">Com {collaboration.people}</p><h2 className="mt-2 font-display text-4xl">{collaboration.title}</h2><p className="mt-4 text-muted-foreground">{collaboration.note}</p></div>
+            </>}
           </section>
         )}
 
