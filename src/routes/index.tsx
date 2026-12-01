@@ -21,56 +21,73 @@ const tabs = [
 ] as const;
 
 const albums = [
-  { name: "+ (Plus)", year: "2011", songs: ["The A Team", "Lego House", "Give Me Love", "Drunk"] },
-  { name: "× (Multiply)", year: "2014", songs: ["Sing", "Don't", "Thinking Out Loud", "Photograph"] },
-  { name: "Jumpers for Goalposts: Live at Wembley Stadium", year: "2015", songs: [] },
-  { name: "÷ (Divide)", year: "2017", songs: ["Castle on the Hill", "Shape of You", "Perfect", "Galway Girl"] },
-  { name: "No.6 Collaborations Project", year: "2019", songs: ["Beautiful People", "I Don't Care", "South of the Border", "Take Me Back to London"] },
-  { name: "= (Equals)", year: "2021", songs: ["Bad Habits", "Shivers", "Overpass Graffiti", "Visiting Hours"] },
-  { name: "− (Subtract)", year: "2023", songs: ["Eyes Closed", "Boat", "Life Goes On", "Curtains"] },
-  { name: "Apple Music Live: Ed Sheeran", year: "2023", songs: [] },
-  { name: "Autumn Variations", year: "2023", songs: ["American Town", "Plastic Bag", "Blue", "When Will I Be Alright"] },
-  { name: "+−=÷× (Tour Collection)", year: "2024", songs: [] },
-  { name: "+−=÷× (Tour Collection: Live)", year: "2024", songs: [] },
-  { name: "Ed Sheeran (Amazon Music Songline)", year: "2025", songs: [] },
-  { name: "Play", year: "2025", songs: ["Azizam", "Old Phone", "Sapphire", "Camera"] },
+  { name: "Want Some?", year: "2007", songs: ["You Break Me", "I'm Glad I'm Not You", "You Need To Cut Your Hair", "Sara", "Move On", "Yellow Pages", "Smile", "Postcards", "Two Blokes and a Double Bass", "The West Coast of Clare", "I Can't Spell"] },
+  { name: "Loose Change", year: "2010", songs: ["Let It Out", "Homeless", "Little Bird", "Sofa", "One Night", "Firefly", "The City"] },
+  { name: "Live at the Bedford", year: "2011", songs: ["The A Team", "Homeless", "The City", "Fall", "Wake Me Up", "You Need Me, I Don't Need You"] },
+  { name: "+ (Plus)", year: "2011", songs: ["The A Team", "Drunk", "U.N.I", "Grade 8", "Wake Me Up", "Small Bump", "This", "The City", "Lego House", "You Need Me, I Don't Need You", "Kiss Me", "Give Me Love"] },
+  { name: "× (Multiply)", year: "2014", songs: ["One", "I'm a Mess", "Sing", "Don't", "Nina", "Photograph", "Bloodstream", "Tenerife Sea", "Runaway", "The Man", "Thinking Out Loud", "Afire Love", "Take It Back", "Shirtsleeves", "Even My Dad Does Sometimes", "I See Fire", "All of the Stars", "English Rose", "Touch and Go", "New York", "Make It Rain"] },
+  { name: "Jumpers for Goalposts: Live at Wembley Stadium", year: "2015", songs: ["I'm a Mess", "Lego House", "Photograph", "Bloodstream", "Thinking Out Loud", "The A Team", "Give Me Love", "Sing", "Don't", "Tenerife Sea", "I See Fire", "You Need Me, I Don't Need You"] },
+  { name: "÷ (Divide)", year: "2017", songs: ["Eraser", "Castle on the Hill", "Dive", "Shape of You", "Perfect", "Galway Girl", "Happier", "New Man", "Hearts Don't Break Around Here", "What Do I Know?", "How Would You Feel (Paean)", "Supermarket Flowers", "Nancy Mulligan", "Barcelona", "Bibia Be Ye Ye", "Save Myself"] },
+  { name: "No.6 Collaborations Project", year: "2019", songs: ["Beautiful People (feat. Khalid)", "South of the Border (feat. Camila Cabello & Cardi B)", "Cross Me (feat. Chance the Rapper & PnB Rock)", "Take Me Back to London (feat. Stormzy)", "Best Part of Me (feat. YEBBA)", "I Don't Care (with Justin Bieber)", "Antisocial (with Travis Scott)", "Remember the Name (feat. 50 Cent & Eminem)", "Feels (feat. J Hus & Young Thug)", "Put It All on Me (feat. Ella Mai)", "Nothing on You (feat. Dave & Paulo Londra)", "I Don't Want Your Money (feat. H.E.R.)", "1000 Nights (feat. A Boogie wit da Hoodie & Meek Mill)", "Way to Break My Heart (feat. Skrillex)", "BLOW (with Chris Stapleton & Bruno Mars)"] },
+  { name: "= (Equals)", year: "2021", songs: ["Tides", "Shivers", "First Times", "Bad Habits", "Overpass Graffiti", "The Joker and the Queen", "Leave Your Life", "Collide", "2step", "Stop the Rain", "Love in Slow Motion", "Visiting Hours", "Sandman", "Be Right Now", "Afterglow", "One Life", "Penguins", "I Will Remember You", "Welcome to the World", "The Joker and the Queen (feat. Taylor Swift)", "2step (feat. Lil Baby)", "Bad Habits (feat. Bring Me the Horizon)", "Peru", "2step (feat. Chefin)"] },
+  { name: "− (Subtract)", year: "2023", songs: ["Boat", "Salt Water", "Life Goes On", "Eyes Closed", "Dusty", "End of Youth", "Colourblind", "Curtains", "Borderline", "Spark", "Vega", "Sycamore", "No Strings", "The Hills of Aberfeldy", "Wildflowers", "Stoned", "Toughest", "Moving"] },
+  { name: "Autumn Variations", year: "2023", songs: ["Magical", "England", "Amazing", "Plastic Bag", "Blue", "American Town", "That's on Me", "Page", "Midnight", "Spring", "Punchline", "When Will I Be Alright", "The Day I Was Born", "Head > Heels"] },
+  { name: "+−=÷× (Tour Collection: Live)", year: "2024", songs: ["Tides", "BLOW", "Castle on the Hill", "Shivers", "The A Team", "Don't / Nina Medley", "Lego House", "Dive", "I See Fire", "Eyes Closed", "Give Me Love", "Collaborations Medley", "Lay It All on Me", "Overpass Graffiti", "Galway Girl", "Thinking Out Loud", "Sing", "Photograph", "Tenerife Sea", "Happier", "Perfect", "Bloodstream", "Afterglow", "You Need Me, I Don't Need You", "Shape of You", "Bad Habits"] },
+  { name: "Play", year: "2025", songs: ["Opening", "Sapphire", "Azizam", "Old Phone", "Symmetry", "Camera", "In Other Words", "A Little More", "Slowly", "Don't Look Down", "The Vow", "For Always", "Heaven", "Problems", "War Game", "Regrets", "Freedom", "Skeletons", "Technicolour", "Satelite", "Lights Out", "Fade Out", "Crashing", "Rapture", "Sapphire (Punjabi Version) (feat. Arijit Singh)", "Spiral", "I Don't Wanna Go to Bed"] },
 ];
 const eps = [
-  ["The Orange Room EP", "2005"], ["Ed Sheeran", "2006"], ["Want Some?", "2007"],
-  ["You Need Me", "2009"], ["Live at the Bedford", "2010"], ["Loose Change", "2010"],
-  ["Songs I Wrote With Amy", "2010"], ["iTunes Festival: London 2011", "2011"],
-  ["No.5 Collaborations Project", "2011"], ["One Take", "2011"], ["Spotify Session", "2011"],
-  ["Thank You EP", "2011"], ["iTunes Festival: London 2012", "2012"], ["The Slumdon Bridge", "2012"],
-  ["Daytrotter Studio", "2013"], ["Deezer Session", "2014"], ["Deezer Sessions", "2021"],
-  ["kiss me under the light of a thousand stars!", "2024"], ["my forgotten favourites", "2024"],
-  ["names in lights at stadium heights", "2024"], ["songs I wrote that almost didn’t make it", "2024"],
-  ["Play (The Remixes)", "2025"],
+  ["The Orange Room (EP)", "2005", ["Moody Ballad of Ed", "Misery", "Typical Average", "Addicted", "I Love You"]],
+  ["Ed Sheeran", "2006", ["Songs from this early release are listed in the Letras catalogue; tracklist not fully confirmed."]],
+  ["Want Some? (EP listing)", "2007", ["You Break Me", "I'm Glad I'm Not You", "You Need To Cut Your Hair", "Sara", "Move On", "Yellow Pages", "Smile", "Postcards", "Two Blokes and a Double Bass", "The West Coast of Clare", "I Can't Spell"]],
+  ["You Need Me EP", "2009", ["You Need Me, I Don't Need You", "So", "Be Like You", "The City", "Sunburn"]],
+  ["Live at the Bedford", "2010", ["The A Team", "Homeless", "The City", "Fall", "Wake Me Up", "You Need Me, I Don't Need You"]],
+  ["Loose Change", "2010", ["Let It Out", "Homeless", "Little Bird", "Sofa", "One Night", "Firefly", "The City"]],
+  ["Songs I Wrote With Amy", "2011", ["Fall", "Fire Alarms", "Where We Land", "Cold Coffee", "She"]],
+  ["No.5 Collaborations Project", "2011", ["Lately (feat. Devlin)", "You (feat. Wiley)", "Family (feat. P Money)", "Radio (feat. JME)", "Little Lady (feat. Mikill Pane)", "Drown Me Out (feat. Ghetts)", "Nightmares (feat. Random Impulse, Sway & Wretch 32)", "Goodbye to You (feat. Dot Rotten)"]],
+  ["The Slumdon Bridge", "2012", ["London Bridge (with Yelawolf)", "You Don't Know (feat. Yelawolf)", "Faces", "Outro"]],
+  ["Don't EP", "2014", ["Don't (feat. Rick Ross)", "Be My Husband", "Everything You Are", "Friends"]],
+  ["kiss me under the light of a thousand stars!", "2024", []],
+  ["my forgotten favourites", "2024", []],
+  ["names in lights at stadium heights", "2024", []],
+  ["songs I wrote that almost didn't make it", "2024", []],
+  ["Play (The Remixes)", "2025", ["Azizam (remixes)", "Sapphire (remixes)"]],
 ];
 const singles = [
-  ["Let It Out", "2010"], ["Lego House", "2011"], ["Little Lady", "2011"], ["Small Bump", "2011"],
-  ["The A Team", "2011"], ["You Need Me, I Don't Need You", "2011"], ["Drunk", "2012"],
-  ["Give Me Love", "2012"], ["I See Fire", "2013"], ["Don't", "2014"], ["Friends", "2014"],
-  ["Make It Rain", "2014"], ["One", "2014"], ["Sing", "2014"], ["Thinking Out Loud", "2014"],
-  ["Bloodstream", "2015"], ["Photograph", "2015"], ["Castle on the Hill", "2017"],
-  ["Galway Girl", "2017"], ["How Would You Feel (Paean)", "2017"], ["Perfect", "2017"],
-  ["Perfect Duet", "2017"], ["Perfect Symphony", "2017"], ["Shape of You", "2017"],
-  ["Happier", "2018"], ["New Man", "2018"], ["Antisocial", "2019"], ["Beautiful People", "2019"],
-  ["Best Part of Me", "2019"], ["BLOW", "2019"], ["Cross Me", "2019"], ["I Don't Care", "2019"],
-  ["One Life", "2019"], ["Put It All on Me", "2019"], ["Remember the Name", "2019"],
-  ["South of the Border", "2019"], ["Afterglow", "2020"], ["Bad Habits", "2021"],
-  ["Merry Christmas", "2021"], ["Overpass Graffiti", "2021"], ["Shivers", "2021"],
-  ["Visiting Hours", "2021"], ["2step", "2022"], ["Celestial", "2022"],
-  ["The Joker and the Queen", "2022"], ["A Beautiful Game", "2023"], ["Boat", "2023"],
-  ["Eyes Closed", "2023"], ["F64", "2023"], ["Life Goes On", "2023"], ["Under the Tree", "2024"],
-  ["A Little More", "2025"], ["Azizam", "2025"], ["Camera", "2025"], ["Drive", "2025"],
-  ["Old Phone", "2025"], ["Sapphire", "2025"], ["Repeat It", "2026"],
-  ["Repeat It (2015 Version)", "2026"], ["Tu Mil Jaaye (From KING)", "2026"],
+  ["The A Team", "2011"], ["You Need Me, I Don't Need You", "2011"], ["Lego House", "2011"], ["Drunk", "2012"], ["Small Bump", "2012"], ["Give Me Love", "2012"],
+  ["I See Fire", "2013"], ["Sing", "2014"], ["Don't", "2014"], ["Thinking Out Loud", "2014"], ["Photograph", "2015"], ["Bloodstream", "2015"],
+  ["Castle on the Hill", "2017"], ["Shape of You", "2017"], ["How Would You Feel (Paean)", "2017"], ["Perfect", "2017"], ["Happier", "2018"],
+  ["I Don't Care", "2019"], ["Beautiful People", "2019"], ["Cross Me", "2019"], ["Best Part of Me", "2019"], ["BLOW", "2019"], ["Antisocial", "2019"],
+  ["Afterglow", "2020"], ["Bad Habits", "2021"], ["Shivers", "2021"], ["Visiting Hours", "2021"], ["Overpass Graffiti", "2021"], ["Merry Christmas", "2021"],
+  ["The Joker and the Queen", "2022"], ["2step", "2022"], ["Celestial", "2022"], ["Eyes Closed", "2023"], ["Boat", "2023"], ["A Beautiful Game", "2023"], ["F64", "2023"],
+  ["Under the Tree", "2024"], ["Azizam", "2025"], ["Old Phone", "2025"], ["Sapphire", "2025"], ["A Little More", "2025"], ["Camera", "2025"], ["Drive", "2025"],
+  ["Repeat It (feat. Martin Garrix)", "2026"], ["Tu Mil Jaaye (From KING)", "2026"],
+  ["2step (Australian Remix)", "2022"], ["2step (Brazilian Remix)", "2022"], ["2step (Finnish Remix)", "2022"], ["2step (French Remix)", "2022"], ["2step (German Remix)", "2022"], ["2step (Indian Remix)", "2022"], ["2step (Irish Remix)", "2022"], ["2step (Italian Remix)", "2022"], ["2step (Spanish Remix)", "2022"], ["2step (Star.One Remix)", "2022"], ["2step (Swedish Remix)", "2022"], ["2step (UK Remix)", "2022"], ["2step (Ukrainian Remix)", "2022"],
+  ["Bad Habits (Meduza Remix)", "2021"], ["Bad Habits (Fumez The Engineer Remix)", "2021"], ["Bad Habits (feat. Bring Me the Horizon)", "2022"],
+  ["Perfect Duet (feat. Beyoncé)", "2017"], ["Perfect Symphony (feat. Andrea Bocelli)", "2017"], ["Photograph (Felix Jaehn Remix)", "2015"],
+  ["Shape of You (Major Lazer Remix)", "2017"], ["Shape of You (Latin Remix)", "2017"], ["Shape of You (Stormzy Remix)", "2017"], ["South of the Border (Acoustic)", "2019"],
+  ["Life Goes On (Remix) (feat. Luke Combs)", "2023"], ["Shivers (feat. Jessi & SUNMI)", "2021"], ["Shivers (remix)", "2021"],
+  ["Azizam (Acoustic)", "2025"], ["Azizam (Persian Version) (feat. Googoosh)", "2025"], ["Don't Look Down (remix)", "2025"],
+  ["All of the Stars", "2014"], ["Make It Rain", "2014"], ["Do They Know It's Christmas?", "2014"], ["Merry Christmas", "2021"], ["Under the Tree", "2024"],
+];
+const collaborations = [
+  { title: "Everything Has Changed", people: "Taylor Swift", note: "Red (2012), álbum de Taylor Swift." },
+  { title: "End Game", people: "Taylor Swift & Future", note: "reputation (2017), álbum de Taylor Swift." },
+  { title: "River", people: "Eminem", note: "Revival (2017), álbum de Eminem." },
+  { title: "Bam Bam", people: "Camila Cabello", note: "Familia (2022), álbum de Camila Cabello." },
+  { title: "Growing Up (Sloane's Song)", people: "Macklemore & Ryan Lewis", note: "This Unruly Mess I've Made (2016), álbum de Macklemore & Ryan Lewis." },
+  { title: "For My Hand", people: "Burna Boy", note: "Love, Damini (2022), álbum de Burna Boy." },
+  { title: "Are You Entertained", people: "Russ", note: "Chomp 2 (2021), projeto de Russ." },
+  { title: "Peru", people: "Fireboy DML", note: "Apollo (2020), faixa de Fireboy DML; versão com Ed lançada depois." },
+  { title: "Hips Don't Lie (Spotify Anniversary Version)", people: "Shakira & Beéle", note: "Versão especial lançada por Shakira e Beéle." },
+  { title: "Lay It All on Me", people: "Rudimental", note: "We the Generation (2015), álbum de Rudimental." },
+  { title: "All About It", people: "Hoodie Allen", note: "People Keep Talking (2014), álbum de Hoodie Allen." },
+  { title: "Be My Forever", people: "Christina Perri", note: "Head or Heart (2014), álbum de Christina Perri." },
+  { title: "All My Life", people: "Major Lazer", note: "Participação registrada no catálogo de letras." },
+  { title: "Nothing on You", people: "Paulo Londra & Dave", note: "Participação colaborativa lançada em No.6 Collaborations Project (2019), mantida também na categoria do álbum do Ed." },
+  { title: "1000 Nights", people: "A Boogie wit da Hoodie & Meek Mill", note: "No.6 Collaborations Project (2019), álbum do Ed; também listado aqui por ser colaboração." },
+  { title: "Remember the Name", people: "50 Cent & Eminem", note: "No.6 Collaborations Project (2019), álbum do Ed; também listado aqui por ser colaboração." },
 ];
 
-const collaborations = [
-  { title: "Everything Has Changed", people: "Taylor Swift", note: "Faixa do álbum Red, de Taylor Swift (2012), com Ed Sheeran como convidado." },
-  { title: "River", people: "Eminem", note: "Faixa do álbum Revival, de Eminem (2017), com participação de Ed Sheeran." },
-];
 const favorites = ["South of the Border", "Bam Bam", "You Need Me, I Don't Need You", "Don't", "I See Fire"];
 
 const timeline = [
@@ -152,12 +169,12 @@ function Index() {
             {musicSection === "Singles" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="single-choice">Escolha um single</label>
               <select id="single-choice" value={selectedSingle} onChange={(event) => setSelectedSingle(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{singles.map(([title, year], i) => <option key={title + year + i} value={title}>{title} ({year})</option>)}</select>
-              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{single[1]}</p><h2 className="mt-2 font-display text-4xl">{single[0]}</h2><p className="mt-4 text-muted-foreground">Single lançado por Ed Sheeran em {single[1]}.</p></div>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{single[1]}</p><h2 className="mt-2 font-display text-4xl">{single[0]}</h2><p className="mt-4 text-muted-foreground">Single / versão de lançamento de Ed Sheeran ({single[1]}).</p></div>
             </>}
             {musicSection === "EPs" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="ep-choice">Escolha um EP</label>
               <select id="ep-choice" value={selectedEp} onChange={(event) => setSelectedEp(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{eps.map(([title, year]) => <option key={title} value={title}>{title} ({year})</option>)}</select>
-              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{ep[1]}</p><h2 className="mt-2 font-display text-4xl">{ep[0]}</h2><p className="mt-4 text-muted-foreground">EP / lançamento especial de Ed Sheeran, publicado em {ep[1]}.</p></div>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{ep[1]}</p><h2 className="mt-2 font-display text-4xl">{ep[0]}</h2><ol className="mt-8">{(ep[2] ?? []).map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol>{(!ep[2] || ep[2].length === 0) && <p className="mt-4 text-sm text-muted-foreground">O catálogo consultado não apresenta a lista completa de faixas deste lançamento.</p>}</div>
             </>}
             {musicSection === "Colaborações" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="collaboration-choice">Escolha uma colaboração</label>
