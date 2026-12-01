@@ -107,6 +107,7 @@ function Index() {
   const [selectedSingle, setSelectedSingle] = useState(singles[0][0]);
   const [selectedEp, setSelectedEp] = useState(eps[0][0]);
   const [selectedCollaboration, setSelectedCollaboration] = useState(collaborations[0].title);
+  const [selectedTrack, setSelectedTrack] = useState<{ title: string; source: string; year: string } | null>(null);
 
   const album = albums.find((item) => item.name === selectedAlbum) ?? albums[0];
   const single = singles.find(([title]) => title === selectedSingle) ?? singles[0];
@@ -152,29 +153,42 @@ function Index() {
           <section className="py-12">
             <p className="text-sm uppercase tracking-[0.3em] text-primary">Dê o play</p>
             <h1 className="mt-3 font-display text-5xl sm:text-7xl">Álbuns e músicas</h1>
+            {selectedTrack ? (
+              <article className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10">
+                <button onClick={() => setSelectedTrack(null)} className="mb-8 rounded-full border border-border px-4 py-2 text-sm transition hover:border-primary">← Voltar às músicas</button>
+                <p className="text-sm uppercase tracking-[0.25em] text-primary">Informações da música</p>
+                <h2 className="mt-3 font-display text-4xl sm:text-5xl">{selectedTrack.title}</h2>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl bg-background p-4"><p className="text-xs uppercase tracking-widest text-muted-foreground">Lançamento / coleção</p><p className="mt-2 font-medium">{selectedTrack.source}</p></div>
+                  <div className="rounded-2xl bg-background p-4"><p className="text-xs uppercase tracking-widest text-muted-foreground">Ano</p><p className="mt-2 font-medium">{selectedTrack.year}</p></div>
+                </div>
+                <p className="mt-6 leading-relaxed text-muted-foreground">Esta música faz parte do catálogo musical de Ed Sheeran. Aqui você pode consultar a qual lançamento ela pertence e conhecer um pouco mais sobre sua trajetória.</p>
+              </article>
+            ) : <>
             <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Categorias de músicas">
               {["Álbuns", "Singles", "EPs", "Colaborações"].map((item) => <button key={item} role="tab" aria-selected={musicSection === item} onClick={() => setMusicSection(item)} className={`rounded-full px-5 py-3 text-sm font-medium transition ${musicSection === item ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground hover:border-primary"}`}>{item}</button>)}
             </div>
             {musicSection === "Álbuns" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="album-choice">Escolha um álbum</label>
               <select id="album-choice" value={selectedAlbum} onChange={(event) => setSelectedAlbum(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{albums.map((item) => <option key={item.name} value={item.name}>{item.name} ({item.year})</option>)}</select>
-              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol></div>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="border-b border-border py-2"><button onClick={() => setSelectedTrack({ title: song, source: album.name, year: album.year })} className="flex w-full items-center gap-4 py-2 text-left transition hover:text-primary"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span><span className="ml-auto text-sm text-muted-foreground">Ver detalhes ↗</span></button></li>)}</ol></div>
               <p className="mt-4 text-xs text-muted-foreground">Confira as faixas de cada álbum do Ed Sheeran! 🎵</p>
             </>}
             {musicSection === "Singles" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="single-choice">Escolha um single</label>
               <select id="single-choice" value={selectedSingle} onChange={(event) => setSelectedSingle(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{singles.map(([title, year], i) => <option key={title + year + i} value={title}>{title} ({year})</option>)}</select>
-              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{single[1]}</p><h2 className="mt-2 font-display text-4xl">{single[0]}</h2><p className="mt-4 text-muted-foreground">Single / versão de lançamento de Ed Sheeran ({single[1]}).</p></div>
+              <button onClick={() => setSelectedTrack({ title: single[0], source: "Single", year: single[1] })} className="mt-8 block w-full rounded-3xl border border-border bg-card p-6 text-left transition hover:border-primary sm:p-10"><p className="text-sm text-primary">{single[1]}</p><h2 className="mt-2 font-display text-4xl">{single[0]}</h2><p className="mt-4 text-muted-foreground">Single / versão de lançamento de Ed Sheeran ({single[1]}). Clique para ver informações ↗</p></button>
             </>}
             {musicSection === "EPs" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="ep-choice">Escolha um EP</label>
               <select id="ep-choice" value={selectedEp} onChange={(event) => setSelectedEp(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{eps.map(([title, year]) => <option key={title} value={title}>{title} ({year})</option>)}</select>
-              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{ep[1]}</p><h2 className="mt-2 font-display text-4xl">{ep[0]}</h2><ol className="mt-8">{(ep[2] ?? []).map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol>{(!ep[2] || ep[2].length === 0) && <p className="mt-4 text-sm text-muted-foreground">O catálogo consultado não apresenta a lista completa de faixas deste lançamento.</p>}</div>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{ep[1]}</p><h2 className="mt-2 font-display text-4xl">{ep[0]}</h2><ol className="mt-8">{(ep[2] ?? []).map((song, i) => <li key={song} className="border-b border-border py-2"><button onClick={() => setSelectedTrack({ title: song, source: ep[0], year: ep[1] })} className="flex w-full items-center gap-4 py-2 text-left transition hover:text-primary"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span><span className="ml-auto text-sm text-muted-foreground">Ver detalhes ↗</span></button></li>)}</ol>{(!ep[2] || ep[2].length === 0) && <p className="mt-4 text-sm text-muted-foreground">O catálogo consultado não apresenta a lista completa de faixas deste lançamento.</p>}</div>
             </>}
             {musicSection === "Colaborações" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="collaboration-choice">Escolha uma colaboração</label>
               <select id="collaboration-choice" value={selectedCollaboration} onChange={(event) => setSelectedCollaboration(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{collaborations.map((item) => <option key={item.title} value={item.title}>Com {item.people}</option>)}</select>
-              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">Com {collaboration.people}</p><h2 className="mt-2 font-display text-4xl">{collaboration.title}</h2><p className="mt-4 text-muted-foreground">{collaboration.note}</p></div>
+              <button onClick={() => setSelectedTrack({ title: collaboration.title, source: "Colaboração com " + collaboration.people, year: "Consulte o lançamento" })} className="mt-8 block w-full rounded-3xl border border-border bg-card p-6 text-left transition hover:border-primary sm:p-10"><p className="text-sm text-primary">Com {collaboration.people}</p><h2 className="mt-2 font-display text-4xl">{collaboration.title}</h2><p className="mt-4 text-muted-foreground">{collaboration.note}</p><p className="mt-4 text-sm text-primary">Clique para ver informações ↗</p></button>
+            </>}
             </>}
           </section>
         )}
