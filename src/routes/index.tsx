@@ -198,6 +198,29 @@ const trackLinks: Record<string, { youtube?: string; spotify?: string }> = {
   "BLOW (with Chris Stapleton & Bruno Mars)": {
     youtube: "https://www.youtube.com/watch?v=s93NCuXt7x4",
   },
+  "Photograph": {
+    youtube: "https://www.youtube.com/watch?v=nSDgHBxUbVQ",
+    spotify: "https://open.spotify.com/track/1HNkqx9Ahdgi1Ixy2xkKkL",
+  },
+  "Thinking Out Loud": {
+    youtube: "https://www.youtube.com/watch?v=lp-EO5I60KA",
+    spotify: "https://open.spotify.com/track/34gCuhDGsG4bRPIf9bb02f",
+  },
+  "I Don't Care": {
+    youtube: "https://www.youtube.com/watch?v=y83x7MgzWOA",
+  },
+  "Beautiful People": {
+    youtube: "https://www.youtube.com/watch?v=S5n9emOr7SQ",
+  },
+  "BLOW": {
+    youtube: "https://www.youtube.com/watch?v=s93NCuXt7x4",
+  },
+  "Sapphire": {
+    youtube: "https://www.youtube.com/watch?v=JgDNFQ2RaLQ",
+  },
+  "Old Phone": {
+    youtube: "https://www.youtube.com/watch?v=rj5dxoMY-dE",
+  },
 };
 
 const timeline = [
