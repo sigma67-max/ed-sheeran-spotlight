@@ -178,7 +178,7 @@ function Index() {
             </>}
             {musicSection === "Colaborações" && <>
               <label className="mt-8 block text-sm text-muted-foreground" htmlFor="collaboration-choice">Escolha uma colaboração</label>
-              <select id="collaboration-choice" value={selectedCollaboration} onChange={(event) => setSelectedCollaboration(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{collaborations.map((item) => <option key={item.title} value={item.title}>{item.title} — {item.people}</option>)}</select>
+              <select id="collaboration-choice" value={selectedCollaboration} onChange={(event) => setSelectedCollaboration(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{collaborations.map((item) => <option key={item.title} value={item.title}>Com {item.people}</option>)}</select>
               <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">Com {collaboration.people}</p><h2 className="mt-2 font-display text-4xl">{collaboration.title}</h2><p className="mt-4 text-muted-foreground">{collaboration.note}</p></div>
             </>}
           </section>
