@@ -91,7 +91,7 @@ const collaborations = [
 
 const trackLinks: Record<string, { youtube?: string; spotify?: string }> = {
   "The A Team": {
-    youtube: "https://www.youtube.com/watch?v=UAWcs5H-qgQ",
+    youtube: "https://youtu.be/UAWcs5H-qgQ",
     spotify: "https://open.spotify.com/track/1VdZ0vKfR5jneCmWIUAMxK",
   },
   "Shape of You": {
