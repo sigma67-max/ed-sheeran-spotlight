@@ -31,6 +31,24 @@ const albums = [
   { name: "Play", year: "2025", songs: ["Azizam", "Old Phone", "Sapphire", "Camera"] },
 ];
 
+const standaloneSongs = [
+  { title: "I See Fire", note: "Canção criada para a trilha sonora de O Hobbit: A Desolação de Smaug (2013)." },
+  { title: "All of the Stars", note: "Lançada na trilha sonora de A Culpa é das Estrelas (2014)." },
+  { title: "Make It Rain", note: "Versão gravada por Ed para a série Sons of Anarchy (2014)." },
+  { title: "Afterglow", note: "Single lançado em 2020, fora de um álbum de estúdio naquele momento." },
+];
+
+const collaborations = [
+  { title: "Everything Has Changed", people: "Taylor Swift", note: "Dueto lançado no álbum Red (2012)." },
+  { title: "Perfect Duet", people: "Beyoncé", note: "Versão em dueto de Perfect (2017)." },
+  { title: "I Don\u0027t Care", people: "Justin Bieber", note: "Single em parceria lançado em 2019." },
+  { title: "South of the Border", people: "Camila Cabello e Cardi B", note: "Faixa colaborativa do No.6 Collaborations Project (2019)." },
+  { title: "Beautiful People", people: "Khalid", note: "Parceria lançada em 2019." },
+  { title: "Take Me Back to London", people: "Stormzy", note: "Parceria lançada em 2019." },
+  { title: "River", people: "Eminem", note: "Faixa de Eminem com participação de Ed Sheeran (2017)." },
+  { title: "Merry Christmas", people: "Elton John", note: "Single natalino lançado em 2021." },
+  { title: "2step (remix)", people: "Lil Baby", note: "Remix colaborativo lançado em 2022." },
+];
 const favorites = ["South of the Border", "Bam Bam", "You Need Me, I Don't Need You", "Don't", "I See Fire"];
 
 const timeline = [
@@ -47,6 +65,7 @@ const timeline = [
 function Index() {
   const [active, setActive] = useState("Início");
   const [selectedAlbum, setSelectedAlbum] = useState(albums[0].name);
+  const [musicSection, setMusicSection] = useState("Álbuns");
 
   const album = albums.find((item) => item.name === selectedAlbum) ?? albums[0];
 
@@ -93,10 +112,17 @@ function Index() {
           <section className="py-12">
             <p className="text-sm uppercase tracking-[0.3em] text-primary">Dê o play</p>
             <h1 className="mt-3 font-display text-5xl sm:text-7xl">Álbuns e músicas</h1>
-            <label className="mt-8 block text-sm text-muted-foreground" htmlFor="album-choice">Escolha um álbum</label>
-            <select id="album-choice" value={selectedAlbum} onChange={(event) => setSelectedAlbum(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{albums.map((item) => <option key={item.name} value={item.name}>{item.name} ({item.year})</option>)}</select>
-            <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol></div>
-            <p className="mt-4 text-xs text-muted-foreground">Lista com algumas faixas de cada álbum; não é a tracklist completa.</p>
+            <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Categorias de músicas">
+              {["Álbuns", "Músicas sem álbum", "Colaborações"].map((item) => <button key={item} role="tab" aria-selected={musicSection === item} onClick={() => setMusicSection(item)} className={`rounded-full px-5 py-3 text-sm font-medium transition ${musicSection === item ? "bg-primary text-primary-foreground" : "border border-border bg-card text-muted-foreground hover:border-primary"}`}>{item}</button>)}
+            </div>
+            {musicSection === "Álbuns" && <>
+              <label className="mt-8 block text-sm text-muted-foreground" htmlFor="album-choice">Escolha um álbum</label>
+              <select id="album-choice" value={selectedAlbum} onChange={(event) => setSelectedAlbum(event.target.value)} className="mt-2 w-full max-w-md rounded-xl border border-border bg-card p-3">{albums.map((item) => <option key={item.name} value={item.name}>{item.name} ({item.year})</option>)}</select>
+              <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><p className="text-sm text-primary">{album.year}</p><h2 className="mt-2 font-display text-4xl">{album.name}</h2><ol className="mt-8">{album.songs.map((song, i) => <li key={song} className="flex items-center gap-4 border-b border-border py-4"><span className="w-7 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span><span className="text-lg">{song}</span></li>)}</ol></div>
+              <p className="mt-4 text-xs text-muted-foreground">Lista com algumas faixas de cada álbum; não é a tracklist completa.</p>
+            </>}
+            {musicSection === "Músicas sem álbum" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Lançamentos fora dos álbuns</h2><p className="mt-2 text-sm text-muted-foreground">Singles e músicas gravadas para trilhas sonoras que não fazem parte dos álbuns principais de estúdio.</p><ul className="mt-6">{standaloneSongs.map((song, i) => <li key={song.title} className="border-b border-border py-5"><div className="flex items-center gap-3"><span className="text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><h3 className="text-lg font-semibold">{song.title}</h3></div><p className="mt-1 pl-8 text-sm text-muted-foreground">{song.note}</p></li>)}</ul></div>}
+            {musicSection === "Colaborações" && <div className="mt-8 rounded-3xl border border-border bg-card p-6 sm:p-10"><h2 className="font-display text-3xl">Ed com outros artistas</h2><p className="mt-2 text-sm text-muted-foreground">Parcerias, duetos e participações especiais.</p><ul className="mt-6">{collaborations.map((song, i) => <li key={song.title} className="border-b border-border py-5"><div className="flex flex-wrap items-baseline gap-x-3"><span className="text-sm text-primary">{String(i + 1).padStart(2, "0")}</span><h3 className="text-lg font-semibold">{song.title}</h3><span className="text-sm text-primary">com {song.people}</span></div><p className="mt-1 pl-8 text-sm text-muted-foreground">{song.note}</p></li>)}</ul></div>}
           </section>
         )}
 
